@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Truck } from "lucide-react";
+import { Link } from "wouter";
 
 export function Hero() {
   return (
@@ -44,12 +45,12 @@ export function Hero() {
           
           <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
             <Button size="lg" variant="accent" className="w-full sm:w-auto" asChild>
-              <a href="#get-involved">
+              <Link href="/get-involved">
                 Support the Mission <ArrowRight className="ml-2 h-5 w-5" />
-              </a>
+              </Link>
             </Button>
             <Button size="lg" variant="outline" className="w-full sm:w-auto border-white/30 text-white hover:bg-white hover:text-primary" asChild>
-              <a href="#how-it-works">Request Transport</a>
+              <Link href="/how-it-works">How It Works</Link>
             </Button>
           </div>
         </motion.div>

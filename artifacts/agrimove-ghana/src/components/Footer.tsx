@@ -1,4 +1,5 @@
 import { Leaf, Mail, Phone, MapPin, Facebook, Twitter, Instagram } from "lucide-react";
+import { Link } from "wouter";
 
 export function Footer() {
   return (
@@ -8,14 +9,14 @@ export function Footer() {
           
           {/* Brand */}
           <div className="col-span-1 md:col-span-2 lg:col-span-1">
-            <a href="#home" className="flex items-center gap-2 mb-6">
+            <Link href="/" className="flex items-center gap-2 mb-6">
               <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-primary text-white">
                 <Leaf className="h-5 w-5" />
               </div>
               <span className="font-display font-bold text-xl tracking-tight">
                 AgriMove<span className="text-primary">.</span>
               </span>
-            </a>
+            </Link>
             <p className="text-muted-foreground mb-6">
               Moving farmers forward by providing free, reliable transportation to markets across Ghana.
             </p>
@@ -36,10 +37,10 @@ export function Footer() {
           <div>
             <h4 className="font-bold text-foreground mb-6">Quick Links</h4>
             <ul className="space-y-4">
-              <li><a href="#about" className="text-muted-foreground hover:text-primary transition-colors">About Us</a></li>
-              <li><a href="#how-it-works" className="text-muted-foreground hover:text-primary transition-colors">How It Works</a></li>
-              <li><a href="#impact" className="text-muted-foreground hover:text-primary transition-colors">Our Impact</a></li>
-              <li><a href="#get-involved" className="text-muted-foreground hover:text-primary transition-colors">Get Involved</a></li>
+              <li><Link href="/about" className="text-muted-foreground hover:text-primary transition-colors">About Us</Link></li>
+              <li><Link href="/how-it-works" className="text-muted-foreground hover:text-primary transition-colors">How It Works</Link></li>
+              <li><Link href="/impact" className="text-muted-foreground hover:text-primary transition-colors">Our Impact</Link></li>
+              <li><Link href="/get-involved" className="text-muted-foreground hover:text-primary transition-colors">Get Involved</Link></li>
             </ul>
           </div>
 
