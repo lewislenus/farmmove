@@ -1,0 +1,31 @@
+kind = "web"
+previewPath = "/"
+title = "AgriMove Ghana"
+version = "1.0.0"
+id = "artifacts/agrimove-ghana"
+router = "path"
+
+[[integratedSkills]]
+name = "react-vite"
+version = "1.0.0"
+
+[[services]]
+name = "web"
+paths = [ "/" ]
+localPort = 22211
+
+[services.development]
+run = "pnpm --filter @workspace/agrimove-ghana run dev"
+
+[services.production]
+build = [ "pnpm", "--filter", "@workspace/agrimove-ghana", "run", "build" ]
+publicDir = "artifacts/agrimove-ghana/dist/public"
+serve = "static"
+
+[[services.production.rewrites]]
+from = "/*"
+to = "/index.html"
+
+[services.env]
+PORT = "22211"
+BASE_PATH = "/"

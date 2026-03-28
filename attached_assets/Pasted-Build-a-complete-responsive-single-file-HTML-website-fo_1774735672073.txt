@@ -1,0 +1,93 @@
+Build a complete, responsive, single-file HTML website for AgriMove Ghana, a non-profit organisation that provides free transportation for smallholder farmers in rural Ghana.
+
+🎨 Design Theme & Style
+
+Use a modern agri-tech minimalist design with:
+
+Nature-inspired colour palette:
+Primary: Fresh green (#22C55E or similar)
+Accent: Lime green for buttons (#A3E635)
+Neutrals: White, light grey backgrounds
+Dark overlay gradients on images for readability
+Clean, professional sans-serif typography
+Soft shadows, rounded corners (2xl style)
+Glassmorphism cards (semi-transparent overlays on hero)
+Spacious layout with strong padding and grid alignment
+🖼️ Hero Section (Full Width)
+Background: Cinematic image of Ghanaian farmers in a rural farm setting at sunrise
+Dark gradient overlay for text readability
+Headline:
+“Moving Farmers Forward.”
+Subheadline:
+“Providing free transportation to help smallholder farmers access markets, reduce waste, and increase income.”
+CTA Buttons:
+“Support the Mission” (primary)
+“Request Transport” (secondary)
+Include a floating glass-style card:
+Title: “Our Mission”
+Short description about empowering farmers through mobility
+🧭 Navigation Bar
+Logo: “AgriMove Ghana”
+Links: Home, About, Impact, How It Works, Get Involved
+Right side: “Donate” button (highlighted)
+🌱 About Section
+Split layout (text + image)
+Heading:
+“Who We Are”
+Text:
+Describe AgriMove Ghana as a non-profit solving transportation challenges for rural farmers
+Include tab-style mini navigation:
+About | Vision | Mission
+🚜 How It Works Section
+
+Display in 3–4 cards:
+
+Farmers request transport
+We schedule logistics
+Transport to markets
+Farmers sell produce
+
+Each card:
+
+Icon
+Title
+Short description
+📊 Impact Section
+
+Use card-based stats with soft shadows:
+
+“500+ Farmers Supported”
+“10+ Regions Covered”
+“30% Reduction in Post-Harvest Loss”
+“100% Free Service”
+
+Highlight one stat with bright green background
+
+🤝 Get Involved Section
+Volunteer
+Partner with us
+Donate
+
+Each with buttons and short descriptions
+
+💬 Testimonials Section
+2–3 farmer testimonials
+Include images and quotes
+📞 Footer
+Contact info (email, phone)
+Social links
+Quick links
+Short mission statement
+⚙️ Functional Requirements
+Fully responsive (mobile + desktop)
+Smooth scrolling
+Hover effects on buttons
+Clean semantic HTML + embedded CSS (no external frameworks)
+Use placeholder images where necessary
+Optimised for performance
+✨ Tone & Feel
+Trustworthy
+Hopeful
+Community-driven
+Impact-focused
+Clean and modern (like a tech startup, but human-centred)

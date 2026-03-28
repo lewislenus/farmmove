@@ -1,0 +1,14 @@
+packages:
+  "framer-motion": "For premium smooth scrolling animations, staggered reveals, and interactive micro-animations"
+  "clsx": "Utility for constructing className strings conditionally"
+  "tailwind-merge": "Utility function to efficiently merge Tailwind CSS classes"
+
+images:
+  - path: "artifacts/agrimove-ghana/public/images/agrimove-logo.png"
+    description: "A clean, modern minimalist logo for 'AgriMove Ghana' featuring a stylized leaf morphing into a delivery truck or wheel in vibrant green tones. Transparent background."
+    aspect_ratio: "1:1"
+
+notes:
+  - Building a single-page scrolling website.
+  - Relying on native CSS smooth scrolling for anchor links.
+  - No backend data fetching required, pure presentation.
