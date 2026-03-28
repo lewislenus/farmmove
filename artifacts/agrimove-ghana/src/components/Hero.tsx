@@ -45,12 +45,12 @@ export function Hero() {
           
           <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
             <Button size="lg" variant="accent" className="w-full sm:w-auto" asChild>
-              <Link href="/get-involved">
+              <a href="#get-involved">
                 Support the Mission <ArrowRight className="ml-2 h-5 w-5" />
-              </Link>
+              </a>
             </Button>
             <Button size="lg" variant="outline" className="w-full sm:w-auto border-white/30 text-white hover:bg-white hover:text-primary" asChild>
-              <Link href="/how-it-works">How It Works</Link>
+              <a href="#how-it-works">How It Works</a>
             </Button>
           </div>
         </motion.div>
