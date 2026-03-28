@@ -10,7 +10,6 @@ const NAV_LINKS = [
   { name: "About", href: "/about" },
   { name: "How It Works", href: "/how-it-works" },
   { name: "Impact", href: "/impact" },
-  { name: "Get Involved", href: "/get-involved" },
 ];
 
 export function Navbar() {
@@ -35,54 +34,48 @@ export function Navbar() {
   return (
     <header
       className={cn(
-        "fixed top-0 w-full z-50 transition-all duration-300 border-b",
+        "fixed top-0 w-full z-50 transition-all duration-300",
         isTransparent
-          ? "bg-transparent border-transparent py-5"
-          : "glass border-border/50 shadow-sm py-3"
+          ? "bg-transparent py-6"
+          : "bg-white/95 backdrop-blur-sm border-b border-border/40 py-4"
       )}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 group">
-            <div className="relative flex h-10 w-10 items-center justify-center rounded-xl bg-primary text-white shadow-lg shadow-primary/30 transition-transform group-hover:scale-105">
-              <Leaf className="h-6 w-6" />
+            <div className="relative flex h-8 w-8 items-center justify-center rounded-full bg-primary text-white transition-transform group-hover:scale-105">
+              <Leaf className="h-4 w-4" />
             </div>
             <span className={cn(
-              "font-display font-bold text-2xl tracking-tight transition-colors",
+              "font-display font-bold text-xl tracking-tight transition-colors",
               isTransparent ? "text-white" : "text-foreground"
             )}>
-              AgriMove<span className="text-primary">.</span>
+              AgriMove
             </span>
           </Link>
 
           {/* Desktop Nav */}
-          <nav className="hidden md:flex items-center gap-6">
+          <nav className="hidden md:flex items-center gap-8">
             {NAV_LINKS.map((link) => (
               <Link
                 key={link.name}
                 href={link.href}
                 className={cn(
-                  "text-sm font-medium transition-colors hover:text-primary relative group",
-                  isTransparent ? "text-white/90" : "text-foreground/80",
-                  location === link.href && "text-primary"
+                  "text-sm font-medium transition-colors relative group",
+                  isTransparent ? "text-white/80 hover:text-white" : "text-foreground/70 hover:text-foreground",
+                  location === link.href && (isTransparent ? "text-white" : "text-foreground")
                 )}
               >
                 {link.name}
-                {location === link.href && (
-                  <motion.span
-                    layoutId="nav-underline"
-                    className="absolute -bottom-1 left-0 right-0 h-0.5 bg-primary rounded-full"
-                  />
-                )}
               </Link>
             ))}
           </nav>
 
           {/* Desktop CTA */}
           <div className="hidden md:flex items-center gap-4">
-            <Button variant="default" asChild>
-              <Link href="/get-involved">Donate Now</Link>
+            <Button variant="accent" size="sm" asChild className="px-6">
+              <Link href="/get-involved">Donate</Link>
             </Button>
           </div>
 
@@ -106,25 +99,25 @@ export function Navbar() {
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
-            className="md:hidden glass border-t border-border/50 overflow-hidden"
+            className="md:hidden bg-background border-t border-border overflow-hidden"
           >
             <div className="px-4 py-6 flex flex-col gap-2">
               {NAV_LINKS.map((link) => (
-                <Link
-                  key={link.name}
-                  href={link.href}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className={cn(
-                    "text-lg font-medium py-3 px-4 rounded-xl transition-colors border-b border-border/30",
-                    location === link.href
-                      ? "text-primary bg-primary/10"
-                      : "text-foreground hover:bg-muted"
-                  )}
-                >
-                  {link.name}
-                </Link>
+               <Link
+                 key={link.name}
+                 href={link.href}
+                 onClick={() => setIsMobileMenuOpen(false)}
+                 className={cn(
+                   "text-lg font-medium py-3 px-4 rounded-xl transition-colors",
+                   location === link.href
+                     ? "text-primary bg-secondary"
+                     : "text-foreground hover:bg-secondary/50"
+                 )}
+               >
+                 {link.name}
+               </Link>
               ))}
-              <Button className="mt-4 w-full" asChild>
+              <Button variant="accent" className="mt-4 w-full" asChild>
                 <Link href="/get-involved" onClick={() => setIsMobileMenuOpen(false)}>
                   Donate Now
                 </Link>
