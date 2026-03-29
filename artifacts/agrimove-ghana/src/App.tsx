@@ -8,6 +8,7 @@ import AboutPage from "@/pages/AboutPage";
 import HowItWorksPage from "@/pages/HowItWorksPage";
 import ImpactPage from "@/pages/ImpactPage";
 import GetInvolvedPage from "@/pages/GetInvolvedPage";
+import MediaPage from "@/pages/MediaPage";
 
 const queryClient = new QueryClient();
 
@@ -19,6 +20,7 @@ function Router() {
       <Route path="/how-it-works" component={HowItWorksPage} />
       <Route path="/impact" component={ImpactPage} />
       <Route path="/get-involved" component={GetInvolvedPage} />
+      <Route path="/media" component={MediaPage} />
       <Route component={NotFound} />
     </Switch>
   );
