@@ -1,177 +1,163 @@
-import { Navbar } from "@/components/Navbar";
-import { Footer } from "@/components/Footer";
-import { motion } from "framer-motion";
+import type { FormEvent } from "react";
+import { useEffect, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Calendar,
+  Clock,
+  ExternalLink,
+  Play,
+} from "lucide-react";
 import { Link } from "wouter";
-import { ArrowRight, ArrowUpRight, Play, Calendar, Clock, ExternalLink } from "lucide-react";
+import { Footer } from "@/components/Footer";
+import { Navbar } from "@/components/Navbar";
 import { Button } from "@/components/ui/button";
-import { useState } from "react";
-import { cn } from "@/lib/utils";
+import { toast } from "@/hooks/use-toast";
+import { createMailtoUrl } from "@/lib/mailto";
+import { contactDetails } from "@/lib/site";
+import {
+  getMediaContent,
+  MEDIA_CONTENT_STORAGE_KEY,
+  MEDIA_CONTENT_UPDATED_EVENT,
+} from "@/lib/mediaContent";
 
-const FILTER_TABS = ["All", "Articles", "Videos", "Photos"];
+const filterTabs = ["All", "Articles", "Videos", "Photos"] as const;
 
-const ARTICLES = [
-  {
-    title: "How Free Transport is Transforming Farming in Northern Ghana",
-    source: "Ghana Business News",
-    date: "March 14, 2026",
-    readTime: "5 min read",
-    excerpt: "AgriMove Ghana's free transport model is proving that removing one logistical barrier can unlock enormous economic potential for smallholder farmers across the country.",
-    image: "https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&q=80&w=800",
-    href: "#",
-    featured: true,
-  },
-  {
-    title: "Non-Profit of the Year: AgriMove Ghana Wins National Agriculture Award",
-    source: "Joy Online",
-    date: "February 28, 2026",
-    readTime: "3 min read",
-    excerpt: "The Ghana Agriculture Development Authority recognised AgriMove Ghana at its annual ceremony, citing measurable impact across 12 regions.",
-    image: "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&q=80&w=800",
-    href: "#",
-    featured: false,
-  },
-  {
-    title: "The Last Mile Problem: Why Getting Produce to Market Matters More Than Growing It",
-    source: "Modern Ghana",
-    date: "January 10, 2026",
-    readTime: "7 min read",
-    excerpt: "A deep dive into post-harvest losses in West Africa and how last-mile logistics solutions like AgriMove are changing the equation for farmers.",
-    image: "https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&q=80&w=800",
-    href: "#",
-    featured: false,
-  },
-  {
-    title: "Partnership Announcement: AgriMove and Kofi Foundation Team Up",
-    source: "Press Release",
-    date: "December 5, 2025",
-    readTime: "2 min read",
-    excerpt: "AgriMove Ghana announces a strategic partnership with the Kofi Foundation to expand its fleet and reach 1,000 farmers by end of 2026.",
-    image: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=800",
-    href: "#",
-    featured: false,
-  },
-];
+const pressLogos: string[] = [];
 
-const VIDEOS = [
-  {
-    title: "A Day in the Life: AgriMove Driver Kofi Asante",
-    duration: "4:32",
-    date: "March 2026",
-    thumbnail: "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&q=80&w=800",
-    desc: "Follow Kofi from 4am pickup to market delivery — a window into the daily work that keeps 500+ farmers connected to market.",
-  },
-  {
-    title: "Impact Report 2025: What the Numbers Mean",
-    duration: "6:15",
-    date: "January 2026",
-    thumbnail: "https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&q=80&w=800",
-    desc: "Executive Director Abena Owusu walks through the 2025 annual impact figures and what lies ahead for 2026.",
-  },
-  {
-    title: "Aba's Story: From Rotting Yams to Market Success",
-    duration: "3:47",
-    date: "November 2025",
-    thumbnail: "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&q=80&w=800",
-    desc: "Farmer Aba Mensah from the Ashanti Region shares how free transport changed her family's fortunes in a single growing season.",
-  },
-];
-
-const PHOTOS = [
-  {
-    src: "https://images.unsplash.com/photo-1574943320219-553eb213f72d?auto=format&fit=crop&q=80&w=800",
-    caption: "Farmers loading produce at dawn, Eastern Region",
-    date: "March 2026",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&q=80&w=800",
-    caption: "Fresh harvest ready for transport, Ashanti Region",
-    date: "February 2026",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1500937386664-56d1dfef3854?auto=format&fit=crop&q=80&w=800",
-    caption: "Golden sunrise over the Volta farmlands",
-    date: "January 2026",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1464226184884-fa280b87c399?auto=format&fit=crop&q=80&w=800",
-    caption: "AgriMove truck en route to Accra market",
-    date: "December 2025",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=800",
-    caption: "Community briefing, Northern Region",
-    date: "November 2025",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1488521787991-ed7bbaae773c?auto=format&fit=crop&q=80&w=800",
-    caption: "Volunteer coordination day, Accra HQ",
-    date: "October 2025",
-  },
-];
-
-const PRESS_LOGOS = [
-  { name: "Ghana Business News", abbr: "GBN" },
-  { name: "Joy Online", abbr: "Joy" },
-  { name: "Modern Ghana", abbr: "MG" },
-  { name: "Graphic Online", abbr: "GO" },
-  { name: "3News", abbr: "3N" },
-];
+type StoryState =
+  | { type: "article"; index: number }
+  | { type: "video"; index: number }
+  | null;
 
 export default function MediaPage() {
-  const [activeFilter, setActiveFilter] = useState("All");
+  const [content, setContent] = useState(() => getMediaContent());
+  const [activeFilter, setActiveFilter] =
+    useState<(typeof filterTabs)[number]>("All");
   const [activePhoto, setActivePhoto] = useState<number | null>(null);
+  const [activeStory, setActiveStory] = useState<StoryState>(null);
+
+  useEffect(() => {
+    const sync = () => setContent(getMediaContent());
+    window.addEventListener(MEDIA_CONTENT_UPDATED_EVENT, sync);
+    const onStorage = (e: StorageEvent) => {
+      if (e.key === MEDIA_CONTENT_STORAGE_KEY) sync();
+    };
+    window.addEventListener("storage", onStorage);
+    return () => {
+      window.removeEventListener(MEDIA_CONTENT_UPDATED_EVENT, sync);
+      window.removeEventListener("storage", onStorage);
+    };
+  }, []);
+
+  const { articles, videos, photos } = content;
 
   const showArticles = activeFilter === "All" || activeFilter === "Articles";
   const showVideos = activeFilter === "All" || activeFilter === "Videos";
   const showPhotos = activeFilter === "All" || activeFilter === "Photos";
 
+  const handlePressSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+
+    const form = new FormData(event.currentTarget);
+    const name = String(form.get("name") ?? "").trim();
+    const outlet = String(form.get("outlet") ?? "").trim();
+    const email = String(form.get("email") ?? "").trim();
+    const details = String(form.get("details") ?? "").trim();
+
+    if (!name || !outlet || !email || !details) {
+      toast({
+        title: "Missing details",
+        description:
+          "Please complete your name, outlet, email, and request details.",
+      });
+      return;
+    }
+
+    const mailto = createMailtoUrl({
+      to: contactDetails.email,
+      subject: `Press inquiry from ${outlet}`,
+      lines: [
+        `Name: ${name}`,
+        `Outlet: ${outlet}`,
+        `Email: ${email}`,
+        "",
+        details,
+      ],
+    });
+
+    toast({
+      title: "Opening your email app",
+      description: "A press inquiry draft has been prepared for you.",
+    });
+
+    window.location.href = mailto;
+  };
+
+  const storyArticle =
+    activeStory?.type === "article" ? articles[activeStory.index] : undefined;
+  const storyVideo =
+    activeStory?.type === "video" ? videos[activeStory.index] : undefined;
+
+  useEffect(() => {
+    setActiveStory((prev) => {
+      if (!prev) return null;
+      if (prev.type === "article" && !articles[prev.index]) return null;
+      if (prev.type === "video" && !videos[prev.index]) return null;
+      return prev;
+    });
+    setActivePhoto((prev) =>
+      prev != null && !photos[prev] ? null : prev,
+    );
+  }, [articles, videos, photos]);
+
   return (
-    <div className="min-h-screen bg-background w-full">
+    <div className="min-h-screen w-full bg-background">
       <Navbar />
 
-      {/* Hero */}
-      <section className="relative h-[70vh] min-h-[500px] flex items-end overflow-hidden">
+      <section className="relative flex h-[70vh] min-h-[500px] items-end overflow-hidden">
         <img
           src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&q=80&w=2000"
           alt="Media and press"
-          className="absolute inset-0 w-full h-full object-cover"
+          className="absolute inset-0 h-full w-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/40 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
 
-        <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16 w-full">
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-4 pb-16 sm:px-6 lg:px-8">
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
           >
-            <span className="inline-flex items-center px-4 py-1.5 rounded-full bg-white/15 backdrop-blur-md text-white/90 text-sm font-medium mb-6 border border-white/20">
-              Press &amp; Media
+            <span className="mb-6 inline-flex items-center rounded-full border border-white/20 bg-white/15 px-4 py-1.5 text-sm font-medium text-white/90 backdrop-blur-md">
+              Press & Media
             </span>
-            <h1 className="text-5xl md:text-7xl font-display font-bold text-white leading-tight mb-4 max-w-3xl">
+            <h1 className="mb-4 max-w-3xl font-display text-5xl font-bold leading-tight text-white md:text-7xl">
               In the Media.
             </h1>
-            <p className="text-white/75 text-lg max-w-xl leading-relaxed">
-              Stories, articles, videos, and photos documenting AgriMove Ghana's work across the country.
+            <p className="max-w-xl text-lg leading-relaxed text-white/75">
+              Stories, articles, videos, and photos documenting AgriMove
+              Ghana&apos;s farmer transport work across the country.
             </p>
           </motion.div>
         </div>
       </section>
 
-      {/* Filter Tabs */}
-      <section className="py-10 bg-background border-b border-border/40 sticky top-[65px] z-40 backdrop-blur-sm bg-background/95">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="sticky top-[65px] z-40 border-b border-border/40 bg-background/95 py-10 backdrop-blur-sm">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="flex flex-wrap gap-2">
-            {FILTER_TABS.map((tab) => (
+            {filterTabs.map((tab) => (
               <button
                 key={tab}
+                type="button"
                 onClick={() => setActiveFilter(tab)}
-                className={cn(
-                  "px-6 py-2.5 text-sm font-semibold rounded-full transition-all duration-300",
+                className={`rounded-full px-6 py-2.5 text-sm font-semibold transition-all duration-300 ${
                   activeFilter === tab
                     ? "bg-accent text-accent-foreground"
-                    : "bg-secondary border border-border text-foreground hover:bg-secondary/80"
-                )}
+                    : "border border-border bg-secondary text-foreground hover:bg-secondary/80"
+                }`}
               >
                 {tab}
               </button>
@@ -180,333 +166,478 @@ export default function MediaPage() {
         </div>
       </section>
 
-      {/* Featured Article */}
       {showArticles && (
-        <section className="py-24 bg-background">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="inline-flex items-center text-muted-foreground text-sm font-medium tracking-wide uppercase mb-10">
-              <span className="text-primary mr-2 text-xl leading-none">•</span>
+        <section className="bg-background py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mb-10 inline-flex items-center text-sm font-medium uppercase tracking-wide text-muted-foreground">
+              <span className="mr-2 text-xl leading-none text-primary">•</span>
               Latest Coverage
             </div>
 
-            {/* Featured article */}
-            <motion.a
-              href={ARTICLES[0].href}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              className="group block mb-10"
-            >
-              <div className="grid lg:grid-cols-2 gap-0 rounded-[2rem] overflow-hidden border border-border/40 hover:border-border transition-colors">
-                <div className="relative h-72 lg:h-auto overflow-hidden">
-                  <img
-                    src={ARTICLES[0].image}
-                    alt={ARTICLES[0].title}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                  />
-                  <div className="absolute top-5 left-5">
-                    <span className="inline-block bg-accent text-accent-foreground text-xs font-bold px-3 py-1.5 rounded-full">
-                      Featured
-                    </span>
-                  </div>
-                </div>
-                <div className="bg-card p-10 flex flex-col justify-center">
-                  <div className="flex items-center gap-4 text-muted-foreground text-sm mb-5">
-                    <span className="font-semibold text-primary">{ARTICLES[0].source}</span>
-                    <span className="flex items-center gap-1.5"><Calendar className="h-3.5 w-3.5" />{ARTICLES[0].date}</span>
-                    <span className="flex items-center gap-1.5"><Clock className="h-3.5 w-3.5" />{ARTICLES[0].readTime}</span>
-                  </div>
-                  <h2 className="text-3xl md:text-4xl font-display font-bold mb-5 group-hover:text-primary transition-colors leading-tight">
-                    {ARTICLES[0].title}
-                  </h2>
-                  <p className="text-muted-foreground leading-relaxed mb-8">{ARTICLES[0].excerpt}</p>
-                  <div className="flex items-center gap-2 text-primary font-semibold text-sm">
-                    Read article <ArrowUpRight className="h-4 w-4" />
-                  </div>
-                </div>
-              </div>
-            </motion.a>
-
-            {/* Article grid */}
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {ARTICLES.slice(1).map((article, idx) => (
-                <motion.a
-                  key={idx}
-                  href={article.href}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: idx * 0.1 }}
-                  className="group block bg-card border border-border/40 rounded-[2rem] overflow-hidden hover:border-border transition-colors"
+            {articles.length === 0 ? (
+              <p className="rounded-[2rem] border border-dashed border-border/60 bg-card/50 py-16 text-center text-muted-foreground">
+                No articles yet. Add stories from the admin panel.
+              </p>
+            ) : (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setActiveStory({ type: "article", index: 0 })}
+                  className="group mb-10 block w-full text-left"
                 >
-                  <div className="relative h-48 overflow-hidden">
-                    <img
-                      src={article.image}
-                      alt={article.title}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                  </div>
-                  <div className="p-7">
-                    <div className="flex items-center gap-3 text-xs text-muted-foreground mb-4">
-                      <span className="font-bold text-primary text-xs">{article.source}</span>
-                      <span>{article.date}</span>
-                      <span>{article.readTime}</span>
+                  <div className="grid gap-0 overflow-hidden rounded-[2rem] border border-border/40 transition-colors hover:border-border lg:grid-cols-2">
+                    <div className="relative h-72 overflow-hidden lg:h-auto">
+                      <img
+                        src={articles[0].image}
+                        alt={articles[0].title}
+                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                      <div className="absolute left-5 top-5">
+                        <span className="inline-block rounded-full bg-accent px-3 py-1.5 text-xs font-bold text-accent-foreground">
+                          Featured
+                        </span>
+                      </div>
                     </div>
-                    <h3 className="text-lg font-bold mb-3 leading-snug group-hover:text-primary transition-colors">
-                      {article.title}
-                    </h3>
-                    <p className="text-muted-foreground text-sm leading-relaxed line-clamp-3">{article.excerpt}</p>
-                    <div className="flex items-center gap-1.5 text-primary font-semibold text-xs mt-5">
-                      Read more <ExternalLink className="h-3.5 w-3.5" />
+                    <div className="flex flex-col justify-center bg-card p-10">
+                      <div className="mb-5 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
+                        <span className="font-semibold text-primary">
+                          {articles[0].source}
+                        </span>
+                        <span className="flex items-center gap-1.5">
+                          <Calendar className="h-3.5 w-3.5" />
+                          {articles[0].date}
+                        </span>
+                        <span className="flex items-center gap-1.5">
+                          <Clock className="h-3.5 w-3.5" />
+                          {articles[0].readTime}
+                        </span>
+                      </div>
+                      <h2 className="mb-5 font-display text-3xl font-bold leading-tight transition-colors group-hover:text-primary md:text-4xl">
+                        {articles[0].title}
+                      </h2>
+                      <p className="mb-8 leading-relaxed text-muted-foreground">
+                        {articles[0].excerpt}
+                      </p>
+                      <div className="flex items-center gap-2 text-sm font-semibold text-primary">
+                        Read summary <ArrowUpRight className="h-4 w-4" />
+                      </div>
                     </div>
                   </div>
-                </motion.a>
-              ))}
-            </div>
+                </button>
+
+                <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                  {articles.slice(1).map((article, index) => (
+                    <button
+                      key={article.id}
+                      type="button"
+                      onClick={() =>
+                        setActiveStory({ type: "article", index: index + 1 })
+                      }
+                      className="group block overflow-hidden rounded-[2rem] border border-border/40 bg-card text-left transition-colors hover:border-border"
+                    >
+                      <div className="relative h-48 overflow-hidden">
+                        <img
+                          src={article.image}
+                          alt={article.title}
+                          className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                        />
+                      </div>
+                      <div className="p-7">
+                        <div className="mb-4 flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
+                          <span className="text-xs font-bold text-primary">
+                            {article.source}
+                          </span>
+                          <span>{article.date}</span>
+                          <span>{article.readTime}</span>
+                        </div>
+                        <h3 className="mb-3 text-lg font-bold leading-snug transition-colors group-hover:text-primary">
+                          {article.title}
+                        </h3>
+                        <p className="line-clamp-3 text-sm leading-relaxed text-muted-foreground">
+                          {article.excerpt}
+                        </p>
+                        <div className="mt-5 flex items-center gap-1.5 text-xs font-semibold text-primary">
+                          Open summary <ExternalLink className="h-3.5 w-3.5" />
+                        </div>
+                      </div>
+                    </button>
+                  ))}
+                </div>
+              </>
+            )}
           </div>
         </section>
       )}
 
-      {/* Videos */}
       {showVideos && (
-        <section className={cn("py-24", showArticles ? "bg-secondary" : "bg-background")}>
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
-              <div>
-                <div className="inline-flex items-center text-muted-foreground text-sm font-medium tracking-wide uppercase mb-6">
-                  <span className="text-primary mr-2 text-xl leading-none">•</span>
+        <section className="bg-secondary py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mb-16 flex flex-col gap-8 md:flex-row md:items-end md:justify-between">
+              <div className="max-w-2xl">
+                <div className="mb-6 inline-flex items-center text-sm font-medium uppercase tracking-wide text-muted-foreground">
+                  <span className="mr-2 text-xl leading-none text-primary">•</span>
                   Video Stories
                 </div>
-                <h2 className="text-4xl md:text-5xl font-display font-bold">Watch our work in action.</h2>
+                <h2 className="font-display text-4xl font-bold md:text-5xl">
+                  Short films from the field.
+                </h2>
               </div>
-              <p className="text-muted-foreground text-lg max-w-sm">
-                Short documentaries and farmer testimonials from the field.
+              <p className="max-w-md text-lg text-muted-foreground">
+                Quick stories from farmers, drivers, and the communities shaping
+                AgriMove&apos;s work.
               </p>
             </div>
 
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {VIDEOS.map((video, idx) => (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: idx * 0.1 }}
-                  className="group cursor-pointer"
+            <div className="grid gap-6 lg:grid-cols-3">
+              {videos.length === 0 ? (
+                <p className="col-span-full rounded-[2rem] border border-dashed border-border/60 bg-card/50 py-16 text-center text-muted-foreground">
+                  No videos yet. Add them from the admin panel.
+                </p>
+              ) : (
+                videos.map((video, index) => (
+                <button
+                  key={video.id}
+                  type="button"
+                  onClick={() => setActiveStory({ type: "video", index })}
+                  className="group overflow-hidden rounded-[2rem] border border-border/40 bg-card text-left transition-colors hover:border-border"
                 >
-                  <div className="relative h-52 rounded-3xl overflow-hidden mb-5">
+                  <div className="relative h-64 overflow-hidden">
                     <img
                       src={video.thumbnail}
                       alt={video.title}
-                      className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-black/40 group-hover:bg-black/50 transition-colors" />
-                    {/* Play button */}
+                    <div className="absolute inset-0 bg-black/25" />
                     <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="w-14 h-14 rounded-full bg-white flex items-center justify-center shadow-xl transition-transform duration-300 group-hover:scale-110">
-                        <Play className="h-5 w-5 text-foreground fill-foreground ml-0.5" />
+                      <div className="flex h-16 w-16 items-center justify-center rounded-full bg-white/90 text-foreground transition-transform group-hover:scale-105">
+                        <Play className="ml-1 h-6 w-6 fill-current" />
                       </div>
                     </div>
-                    {/* Duration badge */}
-                    <div className="absolute bottom-4 right-4 bg-black/70 text-white text-xs font-bold px-2.5 py-1 rounded-lg">
+                    <div className="absolute bottom-5 left-5 rounded-full bg-black/55 px-3 py-1 text-xs font-semibold text-white">
                       {video.duration}
                     </div>
                   </div>
-                  <div className="flex items-center gap-2 text-xs text-muted-foreground mb-2">
-                    <Calendar className="h-3.5 w-3.5" />
-                    {video.date}
+                  <div className="p-7">
+                    <p className="mb-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+                      {video.date}
+                    </p>
+                    <h3 className="mb-3 text-xl font-bold transition-colors group-hover:text-primary">
+                      {video.title}
+                    </h3>
+                    <p className="text-sm leading-relaxed text-muted-foreground">
+                      {video.desc}
+                    </p>
                   </div>
-                  <h3 className="font-bold text-lg leading-snug mb-2 group-hover:text-primary transition-colors">{video.title}</h3>
-                  <p className="text-muted-foreground text-sm leading-relaxed">{video.desc}</p>
-                </motion.div>
-              ))}
+                </button>
+                ))
+              )}
             </div>
           </div>
         </section>
       )}
 
-      {/* Photo Gallery */}
       {showPhotos && (
-        <section className={cn("py-24", !showVideos && !showArticles ? "bg-background" : "bg-background")}>
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-6">
-              <div>
-                <div className="inline-flex items-center text-muted-foreground text-sm font-medium tracking-wide uppercase mb-6">
-                  <span className="text-primary mr-2 text-xl leading-none">•</span>
-                  Photo Gallery
-                </div>
-                <h2 className="text-4xl md:text-5xl font-display font-bold">From the field.</h2>
+        <section className="bg-background py-24">
+          <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div className="mb-16 text-center">
+              <div className="mb-6 inline-flex items-center text-sm font-medium uppercase tracking-wide text-muted-foreground">
+                <span className="mr-2 text-xl leading-none text-primary">•</span>
+                Photo Journal
               </div>
-              <p className="text-muted-foreground text-lg max-w-sm">
-                Photographs documenting life, work, and progress across AgriMove's network.
+              <h2 className="mb-4 font-display text-4xl font-bold md:text-5xl">
+                Moments from the road.
+              </h2>
+              <p className="mx-auto max-w-2xl text-lg text-muted-foreground">
+                A visual archive of routes, community pickups, and daily moments
+                across Ghana.
               </p>
             </div>
 
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-              {PHOTOS.map((photo, idx) => (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, scale: 0.97 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: idx * 0.07 }}
-                  className={cn(
-                    "relative group cursor-pointer overflow-hidden rounded-2xl",
-                    idx === 0 ? "col-span-2 row-span-1 h-72 md:h-80" : "h-52 md:h-60"
-                  )}
-                  onClick={() => setActivePhoto(idx)}
+            <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+              {photos.length === 0 ? (
+                <p className="col-span-full rounded-[2rem] border border-dashed border-border/60 bg-card/50 py-16 text-center text-muted-foreground">
+                  No photos yet. Add them from the admin panel.
+                </p>
+              ) : (
+                photos.map((photo, index) => (
+                <button
+                  key={photo.id}
+                  type="button"
+                  onClick={() => setActivePhoto(index)}
+                  className="group text-left"
                 >
+                  <div className="overflow-hidden rounded-[2rem]">
+                    <img
+                      src={photo.src}
+                      alt={photo.caption}
+                      className="h-72 w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    />
+                  </div>
+                  <div className="pt-4">
+                    <p className="font-semibold text-foreground">
+                      {photo.caption}
+                    </p>
+                    <p className="text-sm text-muted-foreground">{photo.date}</p>
+                  </div>
+                </button>
+                ))
+              )}
+            </div>
+          </div>
+        </section>
+      )}
+
+      <AnimatePresence>
+        {activeStory && (storyArticle || storyVideo) && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 md:p-10"
+            onClick={() => setActiveStory(null)}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              className="w-full max-w-4xl overflow-hidden rounded-[2rem] bg-background"
+              onClick={(event) => event.stopPropagation()}
+            >
+              {storyArticle ? (
+                <>
                   <img
-                    src={photo.src}
-                    alt={photo.caption}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                    src={storyArticle.image}
+                    alt={storyArticle.title}
+                    className="h-72 w-full object-cover"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-5">
-                    <div>
-                      <p className="text-white text-sm font-medium leading-snug">{photo.caption}</p>
-                      <p className="text-white/60 text-xs mt-1">{photo.date}</p>
+                  <div className="p-8 md:p-10">
+                    <div className="mb-4 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
+                      <span className="font-semibold text-primary">
+                        {storyArticle.source}
+                      </span>
+                      <span>{storyArticle.date}</span>
+                      <span>{storyArticle.readTime}</span>
+                    </div>
+                    <h3 className="mb-4 font-display text-3xl font-bold md:text-4xl">
+                      {storyArticle.title}
+                    </h3>
+                    <p className="mb-4 text-lg leading-relaxed text-muted-foreground">
+                      {storyArticle.excerpt}
+                    </p>
+                    <p className="leading-8 text-muted-foreground">
+                      {storyArticle.body}
+                    </p>
+                  </div>
+                </>
+              ) : storyVideo ? (
+                <>
+                  <div className="relative">
+                    <img
+                      src={storyVideo.thumbnail}
+                      alt={storyVideo.title}
+                      className="h-72 w-full object-cover"
+                    />
+                    <div className="absolute inset-0 bg-black/35" />
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="flex h-18 w-18 items-center justify-center rounded-full bg-white/90 p-5 text-foreground">
+                        <Play className="ml-1 h-7 w-7 fill-current" />
+                      </div>
                     </div>
                   </div>
-                </motion.div>
-              ))}
-            </div>
-          </div>
-        </section>
-      )}
-
-      {/* Lightbox */}
-      {activePhoto !== null && (
-        <div
-          className="fixed inset-0 z-[100] bg-black/90 flex items-center justify-center p-4 md:p-10"
-          onClick={() => setActivePhoto(null)}
-        >
-          <motion.div
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            className="relative max-w-4xl w-full"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <img
-              src={PHOTOS[activePhoto].src}
-              alt={PHOTOS[activePhoto].caption}
-              className="w-full rounded-3xl object-cover max-h-[75vh]"
-            />
-            <div className="mt-4 flex items-start justify-between">
-              <div>
-                <p className="text-white font-semibold">{PHOTOS[activePhoto].caption}</p>
-                <p className="text-white/50 text-sm">{PHOTOS[activePhoto].date}</p>
+                  <div className="p-8 md:p-10">
+                    <div className="mb-4 flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
+                      <span>{storyVideo.date}</span>
+                      <span>{storyVideo.duration}</span>
+                    </div>
+                    <h3 className="mb-4 font-display text-3xl font-bold md:text-4xl">
+                      {storyVideo.title}
+                    </h3>
+                    <p className="mb-6 leading-8 text-muted-foreground">
+                      {storyVideo.desc}
+                    </p>
+                    {storyVideo.watchUrl ? (
+                      <a
+                        href={storyVideo.watchUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-2 text-sm font-semibold text-primary hover:underline"
+                      >
+                        Watch video <ExternalLink className="h-4 w-4" />
+                      </a>
+                    ) : null}
+                  </div>
+                </>
+              ) : null}
+              <div className="border-t border-border/40 px-8 py-4 text-right md:px-10">
+                <button
+                  type="button"
+                  onClick={() => setActiveStory(null)}
+                  className="text-sm font-medium text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  Close
+                </button>
               </div>
-              <button
-                onClick={() => setActivePhoto(null)}
-                className="text-white/60 hover:text-white text-sm font-medium transition-colors"
-              >
-                Close ✕
-              </button>
-            </div>
-            {/* Prev / Next */}
-            <div className="absolute -left-14 top-1/2 -translate-y-1/2 hidden md:block">
-              <button
-                onClick={() => setActivePhoto((activePhoto - 1 + PHOTOS.length) % PHOTOS.length)}
-                className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
-              >
-                ‹
-              </button>
-            </div>
-            <div className="absolute -right-14 top-1/2 -translate-y-1/2 hidden md:block">
-              <button
-                onClick={() => setActivePhoto((activePhoto + 1) % PHOTOS.length)}
-                className="w-10 h-10 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition-colors"
-              >
-                ›
-              </button>
-            </div>
+            </motion.div>
           </motion.div>
-        </div>
-      )}
+        )}
+      </AnimatePresence>
 
-      {/* Press Inquiries */}
-      <section className="py-24 bg-secondary">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-2 gap-16 items-center">
+      <AnimatePresence>
+        {activePhoto !== null && photos[activePhoto] && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[100] flex items-center justify-center bg-black/90 p-4 md:p-10"
+            onClick={() => setActivePhoto(null)}
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              className="relative w-full max-w-4xl"
+              onClick={(event) => event.stopPropagation()}
+            >
+              <img
+                src={photos[activePhoto].src}
+                alt={photos[activePhoto].caption}
+                className="max-h-[75vh] w-full rounded-3xl object-cover"
+              />
+              <div className="mt-4 flex items-start justify-between">
+                <div>
+                  <p className="font-semibold text-white">
+                    {photos[activePhoto].caption}
+                  </p>
+                  <p className="text-sm text-white/50">
+                    {photos[activePhoto].date}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActivePhoto(null)}
+                  className="text-sm font-medium text-white/60 transition-colors hover:text-white"
+                >
+                  Close
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
+      <section id="press" className="bg-secondary py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="grid items-center gap-16 lg:grid-cols-2">
             <div>
-              <div className="inline-flex items-center text-muted-foreground text-sm font-medium tracking-wide uppercase mb-6">
-                <span className="text-primary mr-2 text-xl leading-none">•</span>
+              <div className="mb-6 inline-flex items-center text-sm font-medium uppercase tracking-wide text-muted-foreground">
+                <span className="mr-2 text-xl leading-none text-primary">•</span>
                 Media Coverage
               </div>
-              <h2 className="text-4xl md:text-5xl font-display font-bold mb-6">As seen in.</h2>
-              <div className="flex flex-wrap gap-4 mb-10">
-                {PRESS_LOGOS.map((logo, idx) => (
-                  <div
-                    key={idx}
-                    className="h-12 px-6 rounded-2xl bg-card border border-border/60 flex items-center justify-center"
-                  >
-                    <span className="font-bold text-muted-foreground text-sm">{logo.name}</span>
-                  </div>
-                ))}
-              </div>
-              <p className="text-muted-foreground leading-relaxed">
-                For press inquiries, interview requests, or media kit access, please reach out to our communications team.
+              <h2 className="mb-6 font-display text-4xl font-bold md:text-5xl">
+                Press & Media.
+              </h2>
+              {pressLogos.length > 0 && (
+                <div className="mb-10 flex flex-wrap gap-4">
+                  {pressLogos.map((logo) => (
+                    <div
+                      key={logo}
+                      className="flex h-12 items-center justify-center rounded-2xl border border-border/60 bg-card px-6"
+                    >
+                      <span className="text-sm font-bold text-muted-foreground">
+                        {logo}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              )}
+              <p className="leading-relaxed text-muted-foreground">
+                AgriMove Ghana is a new initiative. We welcome press inquiries,
+                interview requests, and partnership conversations as we build
+                our first routes.
               </p>
             </div>
 
-            <div className="bg-card border border-border/40 rounded-[2rem] p-10">
-              <h3 className="text-2xl font-display font-bold mb-2">Press Inquiries</h3>
-              <p className="text-muted-foreground text-sm mb-8">For journalists and media professionals. We respond within 24 hours.</p>
-              <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
+            <div className="rounded-[2rem] border border-border/40 bg-card p-10">
+              <h3 className="mb-2 font-display text-2xl font-bold">
+                Press Inquiries
+              </h3>
+              <p className="mb-8 text-sm text-muted-foreground">
+                For journalists and media professionals. We respond within 24
+                hours.
+              </p>
+              <form className="space-y-4" onSubmit={handlePressSubmit}>
                 <div>
-                  <label className="block text-sm font-semibold mb-2">Your Name</label>
+                  <label className="mb-2 block text-sm font-semibold">
+                    Your Name
+                  </label>
                   <input
+                    name="name"
                     type="text"
                     placeholder="Jane Smith"
-                    className="w-full px-4 py-3 rounded-2xl border border-border bg-background focus:outline-none focus:ring-2 focus:ring-accent/50 transition text-sm"
+                    className="w-full rounded-2xl border border-border bg-background px-4 py-3 text-sm transition focus:outline-none focus:ring-2 focus:ring-accent/50"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold mb-2">Publication / Outlet</label>
+                  <label className="mb-2 block text-sm font-semibold">
+                    Publication / Outlet
+                  </label>
                   <input
+                    name="outlet"
                     type="text"
                     placeholder="e.g. Ghana Business News"
-                    className="w-full px-4 py-3 rounded-2xl border border-border bg-background focus:outline-none focus:ring-2 focus:ring-accent/50 transition text-sm"
+                    className="w-full rounded-2xl border border-border bg-background px-4 py-3 text-sm transition focus:outline-none focus:ring-2 focus:ring-accent/50"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold mb-2">Email</label>
+                  <label className="mb-2 block text-sm font-semibold">
+                    Email
+                  </label>
                   <input
+                    name="email"
                     type="email"
                     placeholder="jane@outlet.com"
-                    className="w-full px-4 py-3 rounded-2xl border border-border bg-background focus:outline-none focus:ring-2 focus:ring-accent/50 transition text-sm"
+                    className="w-full rounded-2xl border border-border bg-background px-4 py-3 text-sm transition focus:outline-none focus:ring-2 focus:ring-accent/50"
                   />
                 </div>
                 <div>
-                  <label className="block text-sm font-semibold mb-2">Request Details</label>
+                  <label className="mb-2 block text-sm font-semibold">
+                    Request Details
+                  </label>
                   <textarea
+                    name="details"
                     rows={3}
                     placeholder="Interview request, press kit, story angle..."
-                    className="w-full px-4 py-3 rounded-2xl border border-border bg-background focus:outline-none focus:ring-2 focus:ring-accent/50 transition resize-none text-sm"
+                    className="w-full resize-none rounded-2xl border border-border bg-background px-4 py-3 text-sm transition focus:outline-none focus:ring-2 focus:ring-accent/50"
                   />
                 </div>
-                <button
-                  type="submit"
-                  className="w-full py-4 px-6 bg-accent text-accent-foreground rounded-full font-bold hover:bg-accent/90 transition-colors text-sm"
-                >
-                  Submit Inquiry →
-                </button>
+                <Button type="submit" variant="accent" className="w-full">
+                  Submit Inquiry <ArrowRight className="ml-2 h-4 w-4" />
+                </Button>
               </form>
             </div>
           </div>
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-24 bg-[#111111] text-white">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
-          <h2 className="text-4xl md:text-5xl font-display font-bold mb-6 text-white">Help us tell this story.</h2>
-          <p className="text-white/70 text-lg mb-10">Share our mission, support our work, or get involved in the movement.</p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Button size="lg" variant="accent" className="rounded-full font-bold" asChild>
-              <Link href="/get-involved">Get Involved <ArrowRight className="ml-2 h-5 w-5" /></Link>
+      <section className="bg-[#111111] py-24 text-white">
+        <div className="mx-auto max-w-3xl px-4 text-center sm:px-6">
+          <h2 className="mb-6 font-display text-4xl font-bold text-white md:text-5xl">
+            Help us tell this story.
+          </h2>
+          <p className="mb-10 text-lg text-white/70">
+            Share our mission, support our work, or get involved in the
+            movement.
+          </p>
+          <div className="flex flex-col justify-center gap-4 sm:flex-row">
+            <Button size="lg" variant="accent" className="font-bold" asChild>
+              <Link href="/get-involved">
+                Get Involved <ArrowRight className="ml-2 h-5 w-5" />
+              </Link>
             </Button>
-            <Button size="lg" variant="outline" className="rounded-full border-white text-white hover:bg-white hover:text-foreground" asChild>
+            <Button
+              size="lg"
+              variant="outline"
+              className="border-white text-white hover:bg-white hover:text-foreground"
+              asChild
+            >
               <Link href="/impact">See Our Impact</Link>
             </Button>
           </div>

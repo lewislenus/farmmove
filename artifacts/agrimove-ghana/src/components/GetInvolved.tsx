@@ -1,70 +1,100 @@
 import { motion } from "framer-motion";
+import { ArrowUpRight } from "lucide-react";
+import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
+import { fadeUp, scaleIn, sectionStagger, viewport } from "@/lib/motion";
+
+const options = [
+  {
+    title: "Donate",
+    description:
+      "Fund fuel, vehicle upkeep, and more daily trips so farmers are not forced to absorb transport costs on their own.",
+    cta: "Make a Donation",
+    href: "/donate",
+    highlighted: true,
+  },
+  {
+    title: "Partner",
+    description:
+      "Work with AgriMove through route sponsorship, fleet support, or operational collaboration that expands farmer transport responsibly.",
+    cta: "Become a Partner",
+    href: "/get-involved#partner",
+  },
+  {
+    title: "Volunteer",
+    description:
+      "Support community coordination, donor communication, and on-the-ground logistics where practical follow-through matters most.",
+    cta: "Join the Team",
+    href: "/get-involved#volunteer",
+  },
+];
 
 export function GetInvolved() {
   return (
-    <section id="get-involved" className="py-32 bg-background">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div className="text-center max-w-3xl mx-auto mb-20">
-          <div className="inline-flex items-center text-muted-foreground text-sm font-medium tracking-wide uppercase mb-6">
-            <span className="text-primary mr-2 text-xl leading-none">•</span>
-            Join The Movement
+    <section id="get-involved" className="w-full border-t border-border/50 bg-[hsl(var(--card)/0.88)] py-12 shadow-[var(--shadow)] lg:py-16">
+      <motion.div
+        variants={sectionStagger}
+        initial="hidden"
+        whileInView="visible"
+        viewport={viewport}
+        className="mx-auto w-full max-w-[1600px] px-6 py-2 sm:px-8 lg:px-10"
+      >
+        <motion.div variants={fadeUp} className="mx-auto max-w-3xl text-center">
+          <div className="mb-5 inline-flex items-center gap-3 text-sm font-medium uppercase tracking-[0.18em] text-muted-foreground">
+            <span className="h-2.5 w-2.5 rounded-full bg-accent" />
+            Join the movement
           </div>
-          <h3 className="text-4xl md:text-5xl lg:text-6xl font-display font-bold leading-tight mb-6">
-            How You Can Help
-          </h3>
-          <p className="text-lg text-muted-foreground">
-            AgriMove Ghana relies on the generosity of partners, donors, and volunteers to keep our trucks moving. Join us in transforming rural agriculture.
+          <h2 className="text-4xl font-semibold leading-tight tracking-[-0.04em] sm:text-5xl lg:text-[3.4rem]">
+            Support the service that gets farmers to and from the farm.
+          </h2>
+          <p className="mt-6 text-base leading-8 text-muted-foreground sm:text-lg">
+            This mission depends on people and partners who care about practical
+            infrastructure. Help keep vehicles moving, pickups organised, and
+            farm access open.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="grid md:grid-cols-3 gap-6">
-          {/* Donate */}
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="bg-secondary rounded-[2rem] p-10 flex flex-col"
-          >
-            <h4 className="text-2xl font-bold mb-4">Donate</h4>
-            <p className="text-muted-foreground text-sm leading-relaxed mb-8 flex-1">
-              Your financial contribution directly fuels our trucks. Just $50 covers the fuel for one truck to transport goods for up to 10 farmers.
-            </p>
-            <Button variant="accent" className="w-full">Make a Donation</Button>
-          </motion.div>
-
-          {/* Partner */}
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="bg-card border border-border/60 rounded-[2rem] p-10 flex flex-col hover:border-border transition-colors"
-          >
-            <h4 className="text-2xl font-bold mb-4">Partner With Us</h4>
-            <p className="text-muted-foreground text-sm leading-relaxed mb-8 flex-1">
-              Are you a corporate entity, NGO, or logistics company? Partner with us to scale our impact through fleet donations or operational support.
-            </p>
-            <Button variant="outline" className="w-full">Become a Partner</Button>
-          </motion.div>
-
-          {/* Volunteer */}
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            className="bg-card border border-border/60 rounded-[2rem] p-10 flex flex-col hover:border-border transition-colors"
-          >
-            <h4 className="text-2xl font-bold mb-4">Volunteer</h4>
-            <p className="text-muted-foreground text-sm leading-relaxed mb-8 flex-1">
-              Join our community team. We need logistics coordinators, community liaisons, and drivers to help manage our growing network.
-            </p>
-            <Button variant="outline" className="w-full">Join the Team</Button>
-          </motion.div>
-        </div>
-      </div>
+        <motion.div variants={sectionStagger} className="mt-12 grid gap-4 md:grid-cols-3">
+          {options.map((option, index) => (
+            <motion.div
+              key={option.title}
+              variants={scaleIn}
+              whileHover={{ y: -8 }}
+              transition={{ duration: 0.45, delay: index * 0.08 }}
+              className={
+                option.highlighted
+                  ? "flex min-h-[320px] flex-col rounded-[1.9rem] bg-accent p-7 text-accent-foreground shadow-[var(--shadow-glow)]"
+                  : "flex min-h-[320px] flex-col rounded-[1.9rem] border border-border/70 bg-secondary/65 p-7"
+              }
+            >
+              <div className="ml-auto flex h-11 w-11 items-center justify-center rounded-full border border-black/10 bg-black/5">
+                <ArrowUpRight className="h-4 w-4" />
+              </div>
+              <h3 className="mt-12 text-2xl font-semibold">{option.title}</h3>
+              <p
+                className={
+                  option.highlighted
+                    ? "mt-4 flex-1 text-sm leading-7 text-accent-foreground/72"
+                    : "mt-4 flex-1 text-sm leading-7 text-muted-foreground"
+                }
+              >
+                {option.description}
+              </p>
+              <Button
+                variant={option.highlighted ? "default" : "outline"}
+                className={
+                  option.highlighted
+                    ? "mt-8 w-full bg-[hsl(var(--primary))] text-primary-foreground hover:bg-[hsl(var(--primary)/0.92)]"
+                    : "mt-8 w-full"
+                }
+                asChild
+              >
+                <Link href={option.href}>{option.cta}</Link>
+              </Button>
+            </motion.div>
+          ))}
+        </motion.div>
+      </motion.div>
     </section>
   );
 }

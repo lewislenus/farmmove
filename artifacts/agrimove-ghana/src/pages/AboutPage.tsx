@@ -15,16 +15,22 @@ const TABS = [
 
 const TAB_CONTENT = {
   about: {
-    heading: "With years of dedication to rural transport, we're committed to helping Ghanaian farmers reach markets and build better lives.",
-    body: "AgriMove Ghana was founded on a simple truth: the problem wasn't the farming — it was the last mile. Countless smallholder farmers across rural Ghana were losing their harvests simply because they couldn't afford transportation. We exist to close that gap permanently, providing free, reliable transit from farm gate to market.",
+    heading:
+      "With years of dedication to rural transport, we're committed to helping Ghanaian farmers avoid the long daily walk to their farms and return home with less strain.",
+    body:
+      "AgriMove Ghana was founded on a simple truth: the problem was not the farming, it was getting there. Many smallholder farmers across rural Ghana walk between 2 to 5 kilometers daily just to reach their farms. We exist to close that gap, providing free, reliable rides to and from the farm.",
   },
   mission: {
-    heading: "Our mission is to eliminate the logistics barrier that stands between Ghanaian farmers and economic prosperity.",
-    body: "We operate a fleet of free transport vehicles serving rural farming communities across Ghana. By removing the cost of transportation, we allow farmers to keep 100% of their earnings and reinvest in their land, families, and futures.",
+    heading:
+      "Our mission is to eliminate the transport barrier that turns a farming day into a 2 to 5 kilometer walk before the work even starts.",
+    body:
+      "We operate a free transport service for rural farming communities across Ghana. By removing the cost and uncertainty of daily travel, we help farmers keep more of their income and invest more of their energy in the work that matters.",
   },
   vision: {
-    heading: "A Ghana where no harvest is ever wasted due to a lack of transportation.",
-    body: "We envision a future where every smallholder farmer across West Africa has reliable, free access to market transport — and where agricultural communities can build sustainable wealth across generations.",
+    heading:
+      "A Ghana where no farmer misses the farm because transport failed them.",
+    body:
+      "We envision a future where every smallholder farmer across West Africa has reliable, free access to transport to and from the farm, and where rural communities can build sustainable wealth across generations.",
   },
 };
 
@@ -32,42 +38,65 @@ const TEAM = [
   {
     name: "Abena Owusu",
     role: "Executive Director",
-    image: "https://images.unsplash.com/photo-1531384441138-2736e62e0919?auto=format&fit=crop&q=80&w=400&h=400",
+    image:
+      "https://images.unsplash.com/photo-1531384441138-2736e62e0919?auto=format&fit=crop&q=80&w=400&h=400",
     bio: "Former logistics director with 15 years in West African supply chains.",
   },
   {
     name: "Kofi Mensah",
     role: "Head of Operations",
-    image: "https://images.unsplash.com/photo-1531125211993-9c8644ed1144?auto=format&fit=crop&q=80&w=400&h=400",
+    image:
+      "https://images.unsplash.com/photo-1531125211993-9c8644ed1144?auto=format&fit=crop&q=80&w=400&h=400",
     bio: "Agricultural economist passionate about smallholder farmer empowerment.",
   },
   {
     name: "Ama Darko",
     role: "Community Relations",
-    image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=400&h=400",
+    image:
+      "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&q=80&w=400&h=400",
     bio: "Raised in a farming family in the Ashanti Region, building trust with communities.",
   },
 ];
 
 const VALUES = [
-  { icon: Heart, title: "Farmer-First", desc: "Every decision we make puts the wellbeing of farmers above all else." },
-  { icon: Users, title: "Community-Led", desc: "We work with local communities, not around them." },
-  { icon: Globe2, title: "Sustainable Impact", desc: "We build systems that will outlast any one organization." },
-  { icon: Sprout, title: "Zero Cost Always", desc: "Our service will always be completely free for farmers." },
+  {
+    icon: Heart,
+    title: "Farmer-First",
+    desc: "Every decision we make puts the wellbeing of farmers above all else.",
+  },
+  {
+    icon: Users,
+    title: "Community-Led",
+    desc: "We build routes with local communities, not around them.",
+  },
+  {
+    icon: Globe2,
+    title: "Sustainable Impact",
+    desc: "We build transport systems that can support rural work for the long term.",
+  },
+  {
+    icon: Sprout,
+    title: "Zero Cost Always",
+    desc: "Our transport service will always be completely free for farmers.",
+  },
 ];
 
 const TESTIMONIALS = [
   {
     name: "Kwame Osei",
     role: "Tomato Farmer, Eastern Region",
-    quote: "Before AgriMove, I would watch half my tomatoes rot by the road. Now, the truck comes right to my farm. I have doubled my income this season.",
-    image: "https://images.unsplash.com/photo-1531125211993-9c8644ed1144?auto=format&fit=crop&q=80&w=400&h=400",
+    quote:
+      "Before AgriMove, just reaching my farm could take too much money and too much time. Now, the ride comes for us and I can work a full day without that stress.",
+    image:
+      "https://images.unsplash.com/photo-1531125211993-9c8644ed1144?auto=format&fit=crop&q=80&w=400&h=400",
   },
   {
     name: "Aba Mensah",
     role: "Yam Cultivator, Ashanti Region",
-    quote: "The free transport is a miracle. The money I save on logistics now goes to paying my children's school fees. The drivers are always on time.",
-    image: "https://images.unsplash.com/photo-1531384441138-2736e62e0919?auto=format&fit=crop&q=80&w=400&h=400",
+    quote:
+      "The free transport is a miracle. The money I save on daily travel now goes to paying my children's school fees. The drivers are always on time.",
+    image:
+      "https://images.unsplash.com/photo-1531384441138-2736e62e0919?auto=format&fit=crop&q=80&w=400&h=400",
   },
 ];
 
@@ -79,11 +108,10 @@ export default function AboutPage() {
     <div className="min-h-screen bg-background w-full">
       <Navbar />
 
-      {/* Hero */}
       <section className="relative h-[70vh] min-h-[500px] flex items-end overflow-hidden">
         <img
           src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&q=80&w=2000"
-          alt="Farmers at harvest"
+          alt="Farmers in the field"
           className="absolute inset-0 w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/40 to-transparent" />
@@ -102,17 +130,16 @@ export default function AboutPage() {
               About AgriMove Ghana.
             </h1>
             <p className="text-white/75 text-lg max-w-xl leading-relaxed">
-              We started with a simple observation: hardworking farmers were losing their harvests not because of bad farming, but because they couldn't get their produce to market.
+              We started with a simple observation: many hardworking farmers in
+              Ghana were walking 2 to 5 kilometers daily just to reach their
+              farms.
             </p>
           </motion.div>
         </div>
       </section>
 
-      {/* About Tabs Section */}
       <section className="py-24 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-
-          {/* Tab navigation */}
           <div className="flex flex-wrap gap-2 mb-16 border-b border-border/40 pb-6">
             {TABS.map((tab) => (
               <button
@@ -122,7 +149,7 @@ export default function AboutPage() {
                   "px-6 py-2.5 text-sm font-semibold rounded-full transition-all duration-300",
                   activeTab === tab.id
                     ? "bg-accent text-accent-foreground"
-                    : "bg-white border border-border text-foreground hover:bg-secondary"
+                    : "bg-white border border-border text-foreground hover:bg-secondary",
                 )}
               >
                 {tab.label}
@@ -131,16 +158,13 @@ export default function AboutPage() {
           </div>
 
           <div className="grid lg:grid-cols-[1fr_2fr] gap-16 items-start">
-
-            {/* Left label */}
             <div className="pt-2">
               <div className="inline-flex items-center text-muted-foreground text-sm font-medium tracking-wide uppercase">
-                <span className="text-primary mr-2 text-xl leading-none">•</span>
+                <span className="text-primary mr-2 text-xl leading-none">*</span>
                 Who We Are at AgriMove Ghana
               </div>
             </div>
 
-            {/* Right content */}
             <motion.div
               key={activeTab}
               initial={{ opacity: 0, y: 16 }}
@@ -154,23 +178,26 @@ export default function AboutPage() {
                 {content.body}
               </p>
               <Button variant="outline" size="lg" className="rounded-full" asChild>
-                <Link href="/get-involved">Get Involved <ArrowRight className="ml-2 h-4 w-4" /></Link>
+                <Link href="/get-involved">
+                  Get Involved <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
               </Button>
 
-              {/* Stat cards */}
               <div className="grid sm:grid-cols-2 gap-6 mt-16">
                 <div className="relative h-64 rounded-3xl overflow-hidden group">
                   <img
                     src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&q=80&w=800"
-                    alt="Harvest"
+                    alt="Farm community"
                     className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-black/45 p-8 flex flex-col justify-end text-white">
                     <div className="absolute top-6 right-6 w-10 h-10 bg-white/20 rounded-full flex items-center justify-center backdrop-blur-md">
                       <ArrowUpRight className="h-5 w-5" />
                     </div>
-                    <h4 className="text-4xl font-display font-bold mb-1">500+</h4>
-                    <p className="text-white/80 text-sm font-medium">Farmers Supported</p>
+                    <h4 className="text-4xl font-display font-bold mb-1">Pilot</h4>
+                    <p className="text-white/80 text-sm font-medium">
+                      First Routes Underway
+                    </p>
                   </div>
                 </div>
 
@@ -178,8 +205,10 @@ export default function AboutPage() {
                   <div className="absolute top-6 right-6 w-10 h-10 bg-black/10 rounded-full flex items-center justify-center">
                     <ArrowUpRight className="h-5 w-5" />
                   </div>
-                  <h4 className="text-4xl font-display font-bold mb-1">30%</h4>
-                  <p className="text-accent-foreground/80 text-sm font-medium">Post-Harvest Waste Reduction</p>
+                  <h4 className="text-4xl font-display font-bold mb-1">2–5 km</h4>
+                  <p className="text-accent-foreground/80 text-sm font-medium">
+                    Daily Walk for Farmers
+                  </p>
                 </div>
               </div>
             </motion.div>
@@ -187,13 +216,12 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* Our Values */}
       <section className="py-24 bg-secondary">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row gap-12 items-end mb-16">
             <div className="flex-1">
               <div className="inline-flex items-center text-muted-foreground text-sm font-medium tracking-wide uppercase mb-6">
-                <span className="text-primary mr-2 text-xl leading-none">•</span>
+                <span className="text-primary mr-2 text-xl leading-none">*</span>
                 What Drives Us
               </div>
               <h2 className="text-4xl md:text-5xl font-display font-bold leading-tight">
@@ -201,7 +229,8 @@ export default function AboutPage() {
               </h2>
             </div>
             <p className="flex-1 text-muted-foreground text-lg max-w-md">
-              These principles guide every route we plan, every truck we dispatch, and every partnership we form.
+              These principles guide every route we plan, every vehicle we
+              dispatch, and every partnership we form.
             </p>
           </div>
 
@@ -219,22 +248,25 @@ export default function AboutPage() {
                   <value.icon className="h-6 w-6 text-accent-foreground" />
                 </div>
                 <h4 className="text-xl font-bold mb-3">{value.title}</h4>
-                <p className="text-muted-foreground text-sm leading-relaxed">{value.desc}</p>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  {value.desc}
+                </p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Team */}
       <section className="py-24 bg-background">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <div className="inline-flex items-center text-muted-foreground text-sm font-medium tracking-wide uppercase mb-6">
-              <span className="text-primary mr-2 text-xl leading-none">•</span>
+              <span className="text-primary mr-2 text-xl leading-none">*</span>
               The People
             </div>
-            <h2 className="text-4xl md:text-5xl font-display font-bold">Meet the Team.</h2>
+            <h2 className="text-4xl md:text-5xl font-display font-bold">
+              Meet the Team.
+            </h2>
           </div>
 
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
@@ -259,23 +291,26 @@ export default function AboutPage() {
                     <p className="text-white/70 text-sm">{member.role}</p>
                   </div>
                 </div>
-                <p className="text-muted-foreground text-sm leading-relaxed">{member.bio}</p>
+                <p className="text-muted-foreground text-sm leading-relaxed">
+                  {member.bio}
+                </p>
               </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Testimonials */}
       <section className="py-24 bg-[#111111] text-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex flex-col md:flex-row justify-between items-end mb-16 gap-8">
             <div className="max-w-2xl">
               <div className="inline-flex items-center text-white/50 text-sm font-medium tracking-wide uppercase mb-6">
-                <span className="text-accent mr-2 text-xl leading-none">•</span>
+                <span className="text-accent mr-2 text-xl leading-none">*</span>
                 Voices from the Farm
               </div>
-              <h2 className="text-4xl md:text-5xl font-display font-bold">Hear from our farmers.</h2>
+              <h2 className="text-4xl md:text-5xl font-display font-bold">
+                Hear from our farmers.
+              </h2>
             </div>
           </div>
 
@@ -289,9 +324,15 @@ export default function AboutPage() {
                 transition={{ delay: idx * 0.1 }}
                 className="bg-white/5 border border-white/10 rounded-[2rem] p-10"
               >
-                <p className="text-2xl text-white/90 leading-relaxed font-light mb-12">"{t.quote}"</p>
+                <p className="text-2xl text-white/90 leading-relaxed font-light mb-12">
+                  "{t.quote}"
+                </p>
                 <div className="flex items-center gap-4">
-                  <img src={t.image} alt={t.name} className="w-14 h-14 rounded-full object-cover" />
+                  <img
+                    src={t.image}
+                    alt={t.name}
+                    className="w-14 h-14 rounded-full object-cover"
+                  />
                   <div>
                     <p className="text-white font-bold">{t.name}</p>
                     <p className="text-white/50 text-sm">{t.role}</p>
@@ -303,14 +344,20 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* CTA */}
       <section className="py-24 bg-background border-t border-border">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 text-center">
-          <h2 className="text-4xl md:text-5xl font-display font-bold mb-6">Want to be part of the story?</h2>
-          <p className="text-muted-foreground text-lg mb-10">Join us as a volunteer, partner, or donor and help us reach more farmers across Ghana.</p>
+          <h2 className="text-4xl md:text-5xl font-display font-bold mb-6">
+            Want to be part of the story?
+          </h2>
+          <p className="text-muted-foreground text-lg mb-10">
+            Join us as a volunteer, partner, or donor and help us build
+            free, reliable transport for rural farmers in Ghana.
+          </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Button size="lg" variant="accent" className="rounded-full" asChild>
-              <Link href="/get-involved">Get Involved <ArrowRight className="ml-2 h-5 w-5" /></Link>
+              <Link href="/get-involved">
+                Get Involved <ArrowRight className="ml-2 h-5 w-5" />
+              </Link>
             </Button>
             <Button size="lg" variant="outline" className="rounded-full" asChild>
               <Link href="/how-it-works">See How It Works</Link>

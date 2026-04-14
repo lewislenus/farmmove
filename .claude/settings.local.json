@@ -1,0 +1,34 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(pnpm --filter @workspace/agrimove-ghana dev)",
+      "Bash(npx --yes pnpm --filter @workspace/agrimove-ghana dev)",
+      "Bash(where pnpm:*)",
+      "Bash(corepack enable:*)",
+      "Bash(npm -v)",
+      "Bash(npm install:*)",
+      "mcp__Claude_Preview__preview_start",
+      "Bash(pnpm --filter @workspace/agrimove-ghana add @supabase/supabase-js)",
+      "Bash(supabase --version)",
+      "Bash(npx supabase:*)",
+      "Bash(supabase init:*)",
+      "Bash(supabase migration:*)",
+      "Bash(supabase link:*)",
+      "Bash(supabase login:*)",
+      "Bash(supabase db:*)",
+      "Bash(pnpm install:*)",
+      "Bash(pnpm dev:*)",
+      "Bash(netstat -ano)",
+      "Bash(findstr \":5173 \")",
+      "Bash(findstr LISTENING)",
+      "Bash(taskkill:*)",
+      "Bash(cmd:*)",
+      "Bash(powershell:*)",
+      "Bash(ls:*)",
+      "Bash(curl:*)",
+      "Bash(pnpm --filter @workspace/agrimove-ghana run typecheck)",
+      "Bash(pnpm --filter @workspace/agrimove-ghana run dev)",
+      "Bash(npx vite:*)"
+    ]
+  }
+}
