@@ -1,0 +1,11 @@
+[build]
+  command = "cd artifacts/agrimove-ghana && pnpm run build"
+  publish = "artifacts/agrimove-ghana/dist/public"
+
+[build.environment]
+  NODE_VERSION = "24"
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
